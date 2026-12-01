@@ -91,16 +91,30 @@
    shipped.** On a POC it is pure noise; on an app that goes through App Store
    review it is a rejection.
 
-   The SDK ships **no** `PrivacyInfo.xcprivacy` and has no Expo config plugin to
-   inject one, so nothing lands in their project automatically — the **host app's**
-   manifest is where this gets declared. It must cover:
-   - `NSPrivacyAccessedAPICategoryUserDefaults`, reason **`CA92.1`** — the SDK
-     keeps session and config state in `UserDefaults`.
-   - `NSPrivacyAccessedAPICategoryFileTimestamp`, reason **`C617.1`** — file
-     timestamps on its own offline queue and crash payloads, inside the app
-     container.
-   - The **data types** they actually turned on: crash data, product interaction
-     / other usage data, plus any identifier Step 8 attaches (user id, email).
+   First check whether the SDK version they installed ships its own
+   `PrivacyInfo.xcprivacy`: on React Native,
+   `node_modules/@app-swiss-knife/react-native-sdk/ios/vendor/SwissKnifeiOS/PrivacyInfo.xcprivacy`;
+   for the Swift package, `Sources/SwissKnifeiOS/PrivacyInfo.xcprivacy` in its
+   checkout. Releases before the KSCrash crash engine do not.
+   - **The file is there**: it declares the SDK's required-reason APIs —
+     `UserDefaults` **`CA92.1`** and file timestamps **`C617.1`** — and the
+     crash, performance and other diagnostic data its crash reporting sends,
+     so Xcode's privacy report already carries them. Don't copy them into the
+     host's manifest.
+   - **The file is not there**: nothing declares them for the SDK, so the
+     host's manifest must: `NSPrivacyAccessedAPICategoryUserDefaults` with
+     **`CA92.1`** (session and config state in `UserDefaults`),
+     `NSPrivacyAccessedAPICategoryFileTimestamp` with **`C617.1`** (its
+     offline queue and crash payloads, inside the app container), and crash
+     data among the collected data types. Without them the upload is refused
+     (ITMS-91053). Moving to a release that ships the file is fine too, but
+     never leave the app with neither.
+
+   What the SDK cannot know is what they turned on, so the **host app's**
+   manifest (and their App Store privacy answers) must also cover:
+   - The other **data types** they enabled: product interaction / other usage
+     data from analytics, purchase history, plus any identifier Step 8 attaches
+     (user id, email).
    - **Only with install attribution ticked**: the SDK requests ATT and reads the
      IDFA, so the manifest must set `NSPrivacyTracking` true, list their origin in
      `NSPrivacyTrackingDomains`, and `Info.plist` needs
