@@ -21,6 +21,8 @@ Success: the store itself says so. iOS: `swiss-knife:submission_status` after `s
 
 ## Google Play managed publishing
 
+The embedded app’s Store > Release section links to Publishing overview for a real Android app. The link opens Play Console in the browser. Confirm the developer account and package there.
+
 For **turn managed publishing on/off** or **Publish changes** after approval,
 start with `help {goal: "manage_play_publishing"}` and read
 [the Play publishing workflow](references/play-publishing.md). These are Console

@@ -28,10 +28,20 @@ An offering is the paywall. Native clients edit its `config` or `config_patch`; 
 | Change which paywall users see (current offering, rules, audiences), a served paywall's content, an AI redesign | read references/paywalls-and-targeting.md                    |
 | Use the app's own font or images on a paywall                                                                   | read references/paywalls-and-targeting.md                    |
 | Run, pause, resume or change a paywall experiment, or run one for some users only                               | read references/paywalls-and-targeting.md                    |
-| Web purchases (Stripe, Paddle, RevenueCat Billing through RevenueCat)                                           | Step 2 below                                                 |
+| Connect Stripe or Paddle Billing directly, verify webhooks or match a provider customer to an app user          | Direct web billing below                                     |
+| Web purchases imported from RevenueCat (Stripe, Paddle or RevenueCat Billing)                                   | Step 2 below                                                 |
 | Test purchases locally in Xcode                                                                                 | Step 12                                                      |
 | Reset a tester's sandbox purchases so they can buy again                                                        | read references/customers.md                                 |
 | Revenue over time (MRR, churn, trials by month)                                                                 | `swiss-knife:subscription_chart`, in the observability skill |
+
+## Direct web billing
+
+In ChatGPT, `detail_read` exposes the `web_billing_health` and `subscription_export` kinds.
+
+1. Read `web_billing_health` for the app and provider (`stripe` or `paddle`). Check the environment, webhook URL, required events, signature failures and last received event. Sandbox and production have separate connections.
+2. An admin uses `web_billing_connection_set` to configure the provider, environment, user mapping and product identifier. Defaults are the Stripe product id and the Paddle price id. A new connection requires its endpoint signing secret. An optional restricted Stripe key enables Checkout line-item reads. Supply credentials through a trusted local secret input outside the conversation. Never ask anyone to paste credentials into chat. Follow the returned `human_action` for provider-side setup.
+3. Create the matching product with `product_create` (`platform: "web"`, matching `store`) and map its entitlement with `entitlement_attach_product`. Read `web_billing_health` again after the first event. For an unresolved payer, verify the provider customer id and intended app user before an admin calls `web_billing_customer_attach`.
+4. To reconcile subscriptions by store id, use `subscription_export` with the app and follow `next_cursor` until empty. Each row includes the store, original transaction id, aliases and sandbox flag. Use the `paying` filter for the paying-subscriber definition used by `subscription_stats`.
 
 ## Rules that never bend
 
