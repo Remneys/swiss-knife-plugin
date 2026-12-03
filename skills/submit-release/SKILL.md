@@ -7,6 +7,8 @@ description: Sends a build that is already in TestFlight or Play internal testin
 
 **Codex / Claude Code authorization:** a connected `write` scope delegates operations within the user's request and current workspace role. Call the requested tool directly, omitting `approval`; do not ask for a dashboard code or repeat an authorization already given in this conversation. Preview consequential changes and verify their result. Enabling a write switch is allowed through its tool when the user authorized that setup. A read token or insufficient role still cannot write. The approval-code instructions below apply only when this connection actually returns `approval_required` or an approval `human_action` (for example a restricted or older server). ChatGPT keeps its in-chat controls and permissions.
 
+When the host lists only compact gateways, read `help {tool:"submission_submit"}` before dispatch. Use that schema for the preview and confirmation on the same prepared submission, then read the submission status.
+
 Success: the store itself says so. iOS: `swiss-knife:submission_status` after `swiss-knife:store_sync_now` shows the version in review, approved or released. Android: Google Play holds the production release at the fraction you set. A successful tool call is not proof; on Play it only means Google accepted the commit.
 
 ## Rules that never bend

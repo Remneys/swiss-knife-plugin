@@ -27,7 +27,7 @@ Mutable lists bypass the server cache and have a five-second UI reuse budget. An
 
 `describe_data` also exposes parameter/result schemas for shared reads and registered SQL queries. `query_data` batches at most eight reads and one page, scoped to one authorized app. Registered SQL targets ClickHouse; shared dashboard resources also read Postgres. Neither accepts arbitrary SQL or caller-supplied tenant identity inside inputs.
 
-Cache freshness is not an ingestion watermark or a saved historical snapshot. Sources use a bounded, process-local cache for at most 30 seconds from read start; another process or a later read may observe newer data. Authorization is checked before cached results. Use `refresh:true` only for an explicit refresh, not routine questions; it is limited to six requests per minute per user and app. The manifest currently covers Metrics; do not imply that every plugin section has page provenance.
+Cache freshness is not an ingestion watermark or a saved historical snapshot. Sources use a bounded, process-local cache for at most 30 seconds from read start; another process or a later read may observe newer data. Authorization is checked before cached results. Use `refresh:true` only for an explicit refresh, not routine questions; it is limited to six requests per minute per user and app. Page manifests cover Metrics overview and the five Revenue tabs. For any other section, use the source information returned by its tool or explain which calculation you could verify.
 
 ## Investigate slow screens and release regressions
 

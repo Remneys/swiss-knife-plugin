@@ -45,7 +45,7 @@ Bun or npm package manually. Remote worker builds do not need this executor.
 If the execution host cannot keep stdin writable, `--prepare-signing` and
 `--signing-bundle` remain an agent-managed fallback. Keep any bundle file
 in a private directory (0700), mode 0600, outside source control and logs.
-Do not combine `--signing-bundle` with `--refresh-signing`.
+For a renewal, run the verified executor again to obtain a fresh signing request with the existing Keychain key. Exchange that request for a new bundle, then run with `--signing-bundle`. The two invocations keep `--refresh-signing` separate from `--signing-bundle`.
 
 ### One-time owner setup
 
