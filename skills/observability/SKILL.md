@@ -1,6 +1,6 @@
 ---
 name: observability
-description: Answers analytics questions and manages crashes and alerts for an app through the Swiss-Knife MCP server (events, funnels, retention, subscription and crash-free stats, subscription charts over time, saved reports, cohorts, boards, conversion alerts, anomalies, notifications, performance traces and release latency, error issues and their grouping, error alert rules, data filters, debug files). Use when the user says "what's my signup to purchase funnel", "show MRR by month", "how many users came back after a week", "what's crashing", "is the new release stable", "why is this screen slow", "compare release performance", "triage this crash", "mark this crash issue resolved or ignored", or "alert me on new crashes", "save this report", "build a cohort of paying users", "merge these two crash issues", "upload my dSYM". Not for paywalls and pricing (use monetization), push (use push), or adding SDK events to code (use setup-sdk).
+description: Measures conversion and drop-off between named events and manages app analytics, crash triage and alerts in Swiss-Knife. Mark a crash issue resolved in a specific release, ignore or reopen it, merge issues, configure a new-crash alert, or check if a rule already exists. Also covers events, funnels, retention, subscription and crash-free metrics, saved reports, cohorts, boards, conversion alerts, anomalies, debug symbols and release performance.
 ---
 
 # Read analytics, triage errors, manage alerts

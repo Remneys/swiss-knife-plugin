@@ -77,9 +77,9 @@ ChatGPT connector even if the surrounding desktop app is Codex. Report that
 connection mismatch instead of claiming the local plugin is ready for setup.
 Do not change the server's client restrictions or bypass them to continue.
 
-## 2. Start with `help`
+## 2. Discover tools with `help`
 
-Call `swiss-knife:help` with no arguments: it lists the tool areas and the goals
+For a capability overview or a first-time tour, call `swiss-knife:help` with no arguments on the current connection. It lists the tool areas and the goals
 with the recommended order of calls. With `goal`, `area` or `tool` it narrows to
 one. Discover the current tool names rather than guessing.
 
